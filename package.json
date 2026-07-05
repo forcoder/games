@@ -1,0 +1,18 @@
+{
+  "name": "delta-math-ops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《三角洲行动》主题 · 小学六年级数学 · 联机协作游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

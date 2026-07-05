@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三角洲行动 · 数学战场</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 登录/大厅 -->
+    <section id="lobby" class="screen active">
+      <div class="briefing">
+        <div class="logo">
+          <span class="logo-delta">▲ DELTA</span>
+          <span class="logo-ops">MATH OPS</span>
+        </div>
+        <p class="tagline">六年级数学 · 联机协作 · 守住前线基地</p>
+
+        <div class="panel">
+          <label>干员代号
+            <input id="nameInput" maxlength="10" placeholder="输入呼号" autocomplete="off" />
+          </label>
+          <label>作战室代码
+            <input id="codeInput" maxlength="4" placeholder="4位代码 / 留空新建" autocomplete="off" />
+          </label>
+          <div class="btn-row">
+            <button id="joinBtn" class="btn primary">加入行动</button>
+            <button id="createBtn" class="btn">新建作战室</button>
+          </div>
+          <p id="lobbyMsg" class="msg"></p>
+        </div>
+
+        <div class="panel small">
+          <h3>行动简报</h3>
+          <ul class="brief">
+            <li>敌方「故障单位」携题推进，触及防线即消耗基地装甲</li>
+            <li>锁定目标 → 在终端输入正确答案 → 命中摧毁，连击叠加得分</li>
+            <li>1~4 名干员同场协作，共享基地，独立计分</li>
+            <li>共 10 波，越往后题型越难；通关即「HVT 撤离成功」</li>
+          </ul>
+          <p class="hint">答案支持整数 / 小数 / 分数（如 3/4）/ 百分数（如 75%）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏 -->
+    <section id="game" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <span id="roomTag" class="chip">ROOM ----</span>
+          <span id="waveTag" class="chip accent">WAVE 1/10</span>
+          <span id="baseTag" class="chip">基地装甲 <b id="baseHp">100</b></span>
+        </div>
+        <div class="hud-right" id="roster"></div>
+      </header>
+
+      <div class="stage">
+        <canvas id="cv" width="1000" height="600"></canvas>
+
+        <!-- 输入终端 -->
+        <div id="terminal" class="terminal">
+          <div class="term-top">
+            <span class="t-label">锁定目标 · TARGET</span>
+            <span id="lockTopic" class="t-topic">—</span>
+          </div>
+          <div id="lockText" class="term-q">等待目标…</div>
+          <form id="answerForm" class="term-input">
+            <span class="prompt">&gt;</span>
+            <input id="answerInput" inputmode="decimal" placeholder="输入答案后回车开火" autocomplete="off" disabled />
+            <button type="submit" class="btn fire" disabled>FIRE</button>
+          </form>
+          <div id="termMsg" class="term-msg"></div>
+        </div>
+      </div>
+
+      <footer class="hud-bottom">
+        <span class="hint">操作：数字键 1-9 快速切目标 · Tab 下一目标 · 回车 开火 · Enter 终端聚焦</span>
+      </footer>
+
+      <!-- 波次过场 -->
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-box">
+          <h2 id="ovTitle">WAVE 1</h2>
+          <p id="ovText">敌情升级，准备接敌</p>
+        </div>
+      </div>
+
+      <!-- 结算 -->
+      <div id="endcard" class="overlay hidden">
+        <div class="overlay-box end">
+          <h2 id="endTitle">任务完成</h2>
+          <div id="endScores" class="scores"></div>
+          <button id="againBtn" class="btn primary">返回大厅</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
